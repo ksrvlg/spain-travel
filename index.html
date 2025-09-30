@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expertos en Viajes España | Reserva por Teléfono 24/7</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #ea580c;
+            --secondary-dark: #c2410c;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --success: #10b981;
+            --danger: #dc2626;
+        }
+        
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f5f7fa;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 0.5rem;
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 64, 175, 0.8), rgba(37, 99, 235, 0.8)), 
+                        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Phone Section */
+        .phone-hero {
+            background: var(--primary-dark);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+        
+        .phone-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 1rem 0;
+            letter-spacing: 1px;
+        }
+        
+        .phone-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* CTA Buttons */
+        .cta-button {
+            background: var(--secondary);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            text-decoration: none;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 1rem 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background: var(--secondary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(234, 88, 12, 0.5);
+        }
+        
+        /* Benefits Section */
+        .benefits {
+            padding: 4rem 1rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .benefit-item {
+            padding: 2rem 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .benefit-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .benefit-item h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        /* Services Section */
+        .services {
+            background: var(--light);
+            padding: 4rem 1rem;
+        }
+        
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .service-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        .service-item h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+        }
+        
+        .service-icon {
+            margin-right: 0.7rem;
+            font-size: 1.5rem;
+        }
+        
+        /* Trust Signals */
+        .trust-badges {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: white;
+        }
+        
+        .badge {
+            display: inline-block;
+            margin: 0 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 1rem 0;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        /* Toll-Free Bar */
+        .tollfree-bar {
+            background: var(--secondary);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .tollfree-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .tollfree-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .tollfree-number {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin: 0 1rem;
+        }
+        
+        .tollfree-button {
+            background: white;
+            color: var(--secondary);
+            padding: 0.7rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        
+        .tollfree-button:hover {
+            background: var(--light);
+            transform: scale(1.05);
+        }
+        
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav li {
+                margin: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .phone-number {
+                font-size: 2rem;
+            }
+            
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 1.1rem;
+            }
+            
+            .tollfree-content {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .tollfree-text {
+                font-size: 1rem;
+            }
+            
+            .tollfree-number {
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* Urgent Bar */
+        .urgent-bar {
+            background: var(--danger);
+            color: white;
+            padding: 0.8rem;
+            text-align: center;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- URGENT ACTION BAR -->
+    <div class="urgent-bar">
+        🔥 OFERTA POR TIEMPO LIMITADO: ¡Llama en los próximos 20 minutos y obtén un 15% DE DESCUENTO en tu reserva!
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">✈️</span>
+                <span>Expertos en Viajes España</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#">Hoteles</a></li>
+                    <li><a href="#">Vuelos</a></li>
+                    <li><a href="#">Paquetes</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Tu Vacación Soñada en España Te Espera</h1>
+            <p>Experimenta la belleza de España con planificación de viajes personalizada de nuestros expertos. Playas, cultura, gastronomía - crearemos tu itinerario perfecto.</p>
+            <a href="#llamar" class="cta-button">Habla con un Experto en Viajes</a>
+        </div>
+    </section>
+
+    <!-- PHONE HERO SECTION -->
+    <section class="phone-hero" id="llamar">
+        <h2>Habla con un Experto en Viajes Ahora Mismo</h2>
+        <p class="phone-subtitle">Obtén servicio personalizado y ofertas exclusivas solo disponibles por teléfono</p>
+        
+        <div class="phone-number">📞 +34-912-531-700</div>
+        
+        <a href="tel:+34912531700" class="cta-button">
+            🔥 HAZ CLIC PARA LLAMAR AHORA 🔥
+        </a>
+        
+        <p style="font-size: 0.9rem; margin-top: 1rem;">
+            ⏰ Tiempo de Espera Actual: <strong>MENOS DE 30 SEGUNDOS</strong>
+        </p>
+    </section>
+
+    <!-- BENEFITS SECTION -->
+    <section class="benefits">
+        <h2 class="section-title">¿Por Qué Reservar por Teléfono?</h2>
+        <p class="section-subtitle">Experimenta la diferencia del servicio personalizado con nuestros expertos en viajes</p>
+        
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <div class="benefit-icon">💰</div>
+                <h3>Ofertas Exclusivas Solo por Teléfono</h3>
+                <p>Descuentos especiales y paquetes solo disponibles cuando llamas a nuestros expertos directamente</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">👨‍💼</div>
+                <h3>Experto de Viajes Personal</h3>
+                <p>Te conectamos con un agente dedicado que comprende tus necesidades y preferencias</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">⚡</div>
+                <h3>Solución Instantánea de Problemas</h3>
+                <p>Sin emails, sin esperas - obtén respuestas y soluciones inmediatas a todas tus preguntas de viaje</p>
+            </div>
+            <div class="benefit-item">
+                <div class="benefit-icon">🎯</div>
+                <h3>Itinerarios Personalizados</h3>
+                <p>Ajustamos cada detalle para crear tus vacaciones perfectas basadas en tus intereses y presupuesto</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services">
+        <div class="services-container">
+            <h2 class="section-title">Cómo Podemos Ayudarte</h2>
+            <p class="section-subtitle">Servicios de viaje completos para tu aventura española</p>
+            
+            <div class="services-grid">
+                <div class="service-item">
+                    <h3><span class="service-icon">🏨</span> Reservas de Hotel</h3>
+                    <p>Desde resorts de lujo hasta hoteles boutique con encanto, encontramos el alojamiento perfecto para tu estancia en España.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3><span class="service-icon">✈️</span> Reservas de Vuelos</h3>
+                    <p>Consigue las mejores rutas y precios para vuelos a Madrid, Barcelona, Málaga y todos los destinos españoles.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3><span class="service-icon">📦</span> Paquetes Vacacionales</h3>
+                    <p>Ofertas todo incluido, paquetes familiares y escapadas románticas personalizadas para ti.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3><span class="service-icon">🚗</span> Transporte</h3>
+                    <p>Alquiler de coches, traslados al aeropuerto y billetes de tren por toda España y Europa.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3><span class="service-icon">🎭</span> Tours & Actividades</h3>
+                    <p>Reserva experiencias únicas, tours guiados y acceso exclusivo a las principales atracciones de España.</p>
+                </div>
+                
+                <div class="service-item">
+                    <h3><span class="service-icon">🔧</span> Soporte 24/7</h3>
+                    <p>Asistencia continua para cualquier problema durante tus viajes por España.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST SIGNALS -->
+    <section class="trust-badges">
+        <h3 class="section-title">Por Qué Miles Confían en Expertos en Viajes España</h3>
+        <div style="margin-top: 2rem;">
+            <span class="badge">⭐ ⭐ ⭐ ⭐ ⭐ 4.9/5 Valoración</span>
+            <span class="badge">🏆 15+ Años de Experiencia</span>
+            <span class="badge">🔒 Garantía del Mejor Precio</span>
+            <span class="badge">👥 50,000+ Viajeros Ayudados</span>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Expertos en Viajes España</h3>
+                <p>Tu partner de confianza para vacaciones inolvidables en España desde 2008.</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#">Hoteles en España</a></li>
+                    <li><a href="#">Ofertas de Vuelos</a></li>
+                    <li><a href="#">Paquetes Vacacionales</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Destinos Populares</h3>
+                <ul>
+                    <li><a href="#">Barcelona</a></li>
+                    <li><a href="#">Madrid</a></li>
+                    <li><a href="#">Sevilla</a></li>
+                    <li><a href="#">Costa del Sol</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Información de Contacto</h3>
+                <ul>
+                    <li>📞 +34-912-531-700</li>
+                    <li>✉️ info@expertosviajesespana.com</li>
+                    <li>📍 Madrid, España</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2024 Expertos en Viajes España. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- TOLL-FREE BAR -->
+    <div class="tollfree-bar">
+        <div class="tollfree-content">
+            <div class="tollfree-text">¿Necesitas ayuda con tu reserva?</div>
+            <div class="tollfree-number">📞 +34-912-531-700</div>
+            <a href="tel:+34912531700" class="tollfree-button">LLAMA AHORA</a>
+        </div>
+    </div>
+
+    <script>
+        // Simple analytics para seguimiento de llamadas telefónicas
+        document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+            link.addEventListener('click', function() {
+                // En una implementación real, enviarías esto a Google Analytics
+                console.log('Llamada telefónica iniciada: ' + this.getAttribute('href'));
+                
+                // También puedes usar gtag si tienes Google Analytics configurado
+                // gtag('event', 'phone_call', {
+                //     'event_category': 'conversion',
+                //     'event_label': 'website_phone_click'
+                // });
+            });
+        });
+        
+        // Añade una animación simple al botón CTA
+        const ctaButton = document.querySelector('.cta-button');
+        setInterval(() => {
+            ctaButton.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                ctaButton.style.transform = 'scale(1)';
+            }, 500);
+        }, 3000);
+    </script>
+</body>
+</html>
